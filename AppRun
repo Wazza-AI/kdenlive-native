@@ -1,0 +1,22 @@
+#!/bin/sh
+# Extracted AppDir layout. No FUSE or shared loader/plugin environment is needed.
+set -eu
+this_dir=$(CDPATH= cd -P -- "$(dirname -- "$0")" && pwd)
+export APPDIR="$this_dir"
+export PACKAGE_TYPE=appimage
+export XDG_DATA_DIRS="$this_dir/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+export PATH="$this_dir/usr/bin:$this_dir/usr/lib:${PATH:-/usr/local/bin:/usr/bin:/bin}"
+export MLT_REPOSITORY="$this_dir/usr/lib/mlt-7"
+export MLT_DATA="$this_dir/usr/share/mlt-7"
+export MLT_ROOT_DIR="$this_dir/usr"
+export MLT_APPDIR="$this_dir/usr"
+export MLT_PROFILES_PATH="$this_dir/usr/share/mlt-7/profiles"
+export MLT_PRESETS_PATH="$this_dir/usr/share/mlt-7/presets"
+export LADSPA_PATH="$this_dir/usr/lib/ladspa"
+export FREI0R_PATH="$this_dir/usr/lib/frei0r-1"
+export FONTCONFIG_PATH="${FONTCONFIG_PATH:-/etc/fonts}"
+export SDL_AUDIODRIVER="${SDL_AUDIODRIVER:-pulseaudio}"
+export ALSA_CONFIG_DIR="${ALSA_CONFIG_DIR:-/usr/share/alsa}"
+export ALSA_PLUGIN_DIR="${ALSA_PLUGIN_DIR:-/usr/lib/x86_64-linux-gnu/alsa-lib}"
+export LIBVA_DRIVERS_PATH="${LIBVA_DRIVERS_PATH:-/usr/lib/dri:/usr/lib64/dri:/usr/lib/x86_64-linux-gnu/dri}"
+exec "$this_dir/usr/bin/kdenlive" "$@"

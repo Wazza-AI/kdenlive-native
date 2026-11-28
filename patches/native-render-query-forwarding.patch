@@ -1,0 +1,27 @@
+--- a/src/mainwindow.cpp
++++ b/src/mainwindow.cpp
+@@ -52,6 +52,7 @@
+ #include "library/librarywidget.h"
+ #include "render/renderrequest.h"
+ #include "render/renderserver.h"
++#include "renderpresets/renderpresetrepository.hpp"
+ #include <KEditToolBar>
+ 
+ #ifndef NODBUS
+@@ -2727,14 +2728,12 @@
+ 
+ QStringList MainWindow::scriptGetRenderPresets()
+ {
+-    // TODO: implement when RenderPresetRepository API is public
+-    return {};
++    return RenderPresetRepository::get()->getAllPresets();
+ }
+ 
+ QVariantList MainWindow::scriptGetRenderJobs()
+ {
+-    // TODO: implement when render job list API is public
+-    return {};
++    return m_renderWidget ? m_renderWidget->getJobsList() : QVariantList{};
+ }
+ 
+ bool MainWindow::scriptAbortRenderJob(const QString &outputPath)
